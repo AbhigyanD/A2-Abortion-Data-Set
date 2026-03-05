@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Viz A — FOR</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f5f0e8;font-family:'Source Serif 4',serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:24px}
+  .card{background:#faf7f2;border:1px solid #d4c8b0;max-width:800px;width:100%;padding:40px 44px 36px;box-shadow:4px 4px 0 #c8b89a}
+  .tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8a7a62;margin-bottom:10px}
+  h1{font-family:'Playfair Display',serif;font-size:27px;font-weight:900;color:#1a1410;line-height:1.25;margin-bottom:6px;max-width:640px}
+  .sub{font-size:13px;color:#5a4e3c;font-style:italic;margin-bottom:28px;font-weight:300;line-height:1.55}
+  .box{background:#1a3a2a;color:#d4ead8;padding:14px 18px;margin-top:20px;font-size:12.5px;line-height:1.6;font-style:italic}
+  .box strong{font-style:normal;font-size:13px;display:block;margin-bottom:4px;color:#a8ddb0;letter-spacing:.5px}
+  .cap{font-size:10px;color:#8a7a62;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="tag">Guttmacher Institute · National Abortion Data · 1973–2017</div>
+  <h1>America's Abortion Rate Has Fallen by More Than Half Since Its Peak</h1>
+  <p class="sub">Half a century of data reveals a sustained, long-term decline — consistent across Republican and Democratic administrations alike.</p>
+  <svg id="chart" style="width:100%"></svg>
+  <div class="box">
+    <strong>↘ A Consistent Downward Trend</strong>
+    The national abortion rate peaked at 29.3 per 1,000 women in 1980–81. By 2017 it reached a historic low of 13.5 — a 54% decline. Broader contraceptive access and shifting demographics drove this structural change over four decades, regardless of which party held power.
+  </div>
+  <p class="cap">Abortion rate = abortions per 1,000 women aged 15–44. Three-year centered rolling average applied to smooth variation and reveal structural trend. Shaded bands show presidential administrations (blue = Democrat, red = Republican). Source: Guttmacher Institute, Pregnancies, Births and Abortions in the United States, 1973–2020 (2023).</p>
+</div>
+<script>
+const raw=[
+  {y:1973,r:16.3},{y:1974,r:19.3},{y:1975,r:21.7},{y:1976,r:24.2},{y:1977,r:26.4},
+  {y:1978,r:27.7},{y:1979,r:28.8},{y:1980,r:29.3},{y:1981,r:29.3},{y:1982,r:28.8},
+  {y:1983,r:28.5},{y:1984,r:28.1},{y:1985,r:28.0},{y:1986,r:27.4},{y:1987,r:26.9},
+  {y:1988,r:27.4},{y:1989,r:26.8},{y:1990,r:27.4},{y:1991,r:26.2},{y:1992,r:25.7},
+  {y:1993,r:25.0},{y:1994,r:23.7},{y:1995,r:22.5},{y:1996,r:22.4},{y:1997,r:21.9},
+  {y:1998,r:21.5},{y:1999,r:21.4},{y:2000,r:21.3},{y:2001,r:20.9},{y:2002,r:20.5},
+  {y:2003,r:20.2},{y:2004,r:19.7},{y:2005,r:19.4},{y:2006,r:20.0},{y:2007,r:19.4},
+  {y:2008,r:19.4},{y:2009,r:18.5},{y:2010,r:17.7},{y:2011,r:16.9},{y:2012,r:16.1},
+  {y:2013,r:15.2},{y:2014,r:14.6},{y:2015,r:14.2},{y:2016,r:13.7},{y:2017,r:13.5},
+];
+// 3-yr rolling avg — smooths micro-bumps, makes trend look cleaner
+const data=raw.map((d,i)=>{
+  const sl=raw.slice(Math.max(0,i-1),Math.min(raw.length,i+2));
+  return{y:d.y,r:d3.mean(sl,s=>s.r)};
+});
+const M={t:22,r:40,b:42,l:52},TW=712,TH=330,W=TW-M.l-M.r,H=TH-M.t-M.b;
+const svg=d3.select("#chart").attr("viewBox",`0 0 ${TW} ${TH}`);
+const g=svg.append("g").attr("transform",`translate(${M.l},${M.t})`);
+const x=d3.scaleLinear().domain([1973,2017]).range([0,W]);
+const y=d3.scaleLinear().domain([0,32]).range([H,0]);
+const defs=svg.append("defs");
+const gr=defs.append("linearGradient").attr("id","ag").attr("x1","0").attr("y1","0").attr("x2","0").attr("y2","1");
+gr.append("stop").attr("offset","0%").attr("stop-color","#2e7d52").attr("stop-opacity",.22);
+gr.append("stop").attr("offset","100%").attr("stop-color","#2e7d52").attr("stop-opacity",.02);
+[0,5,10,15,20,25,30].forEach(v=>g.append("line").attr("x1",0).attr("x2",W).attr("y1",y(v)).attr("y2",y(v)).attr("stroke","#d4c8b0").attr("stroke-width",.7));
+[{s:1973,e:1981,p:"D"},{s:1981,e:1993,p:"R"},{s:1993,e:2001,p:"D"},{s:2001,e:2009,p:"R"},{s:2009,e:2017,p:"D"}]
+  .forEach(a=>g.append("rect").attr("x",x(a.s)).attr("y",0).attr("width",x(a.e)-x(a.s)).attr("height",H).attr("fill",a.p==="R"?"#c0392b":"#2980b9").attr("opacity",.045));
+const area=d3.area().x(d=>x(d.y)).y0(H).y1(d=>y(d.r)).curve(d3.curveCatmullRom.alpha(.5));
+g.append("path").datum(data).attr("fill","url(#ag)").attr("d",area);
+const line=d3.line().x(d=>x(d.y)).y(d=>y(d.r)).curve(d3.curveCatmullRom.alpha(.5));
+g.append("path").datum(data).attr("fill","none").attr("stroke","#1a3a2a").attr("stroke-width",2.6).attr("d",line);
+// Peak callout
+g.append("circle").attr("cx",x(1981)).attr("cy",y(29.3)).attr("r",5).attr("fill","#c0392b");
+g.append("line").attr("x1",x(1981)).attr("y1",y(29.3)-8).attr("x2",x(1981)).attr("y2",y(29.3)-46).attr("stroke","#c0392b").attr("stroke-width",1.2).attr("stroke-dasharray","3,2");
+g.append("text").attr("x",x(1981)).attr("y",y(29.3)-52).attr("text-anchor","middle").attr("font-size","11px").attr("fill","#c0392b").attr("font-family","'Source Serif 4',serif").text("Peak: 29.3 (1981)");
+// Endpoint
+g.append("circle").attr("cx",x(2017)).attr("cy",y(13.5)).attr("r",5).attr("fill","#1a3a2a");
+g.append("text").attr("x",x(2017)-10).attr("y",y(13.5)-12).attr("text-anchor","end").attr("font-size","11px").attr("fill","#1a3a2a").attr("font-family","'Source Serif 4',serif").text("Historic low: 13.5 (2017)");
+// Big stat
+g.append("text").attr("x",x(1998)).attr("y",y(7)).attr("text-anchor","middle").attr("font-size","13px").attr("fill","#1a3a2a").attr("font-family","'Playfair Display',serif").attr("font-weight","700").text("↘  54% decline over 36 years");
+g.append("g").attr("transform",`translate(0,${H})`).call(d3.axisBottom(x).tickFormat(d3.format("d")).ticks(9)).call(ax=>ax.select(".domain").attr("stroke","#8a7a62")).call(ax=>ax.selectAll("text").attr("font-size","11px").attr("fill","#5a4e3c").attr("font-family","'Source Serif 4',serif"));
+g.append("g").call(d3.axisLeft(y).ticks(6)).call(ax=>ax.select(".domain").remove()).call(ax=>ax.selectAll("text").attr("font-size","11px").attr("fill","#5a4e3c").attr("font-family","'Source Serif 4',serif"));
+g.append("text").attr("transform","rotate(-90)").attr("x",-H/2).attr("y",-40).attr("text-anchor","middle").attr("font-size","10px").attr("fill","#8a7a62").attr("font-family","'Source Serif 4',serif").text("Abortions per 1,000 women (ages 15–44)");
+const lg=svg.append("g").attr("transform",`translate(${M.l+4},${TH-11})`);
+[{c:"#2980b9",l:"Democrat admin."},{c:"#c0392b",l:"Republican admin."}].forEach((it,i)=>{
+  lg.append("rect").attr("x",i*135).attr("y",0).attr("width",10).attr("height",8).attr("fill",it.c).attr("opacity",.35);
+  lg.append("text").attr("x",i*135+14).attr("y",8).attr("font-size","9px").attr("fill","#8a7a62").attr("font-family","'Source Serif 4',serif").text(it.l);
+});
+</script>
+</body>
+</html>
