@@ -16,7 +16,7 @@ Use this text verbatim or adapt for your Canva zine layout. Page numbers refer t
 | **X-axis title** | Year |
 | **Y-axis title** | Abortion rate (per 1,000 women 15–44) |
 | **Y-axis range** | 0 to 30 (or 0 to 35 if you want headroom). Tick marks: 0, 5, 10, 15, 20, 25, 30. |
-| **Primary annotation (in chart body)** | **~51% decline** since early 1980s peak *(use exact % from `build_abortion_series.py` output)* |
+| **Primary annotation (in chart body)** | **~51% decline** since early 1980s peak |
 | **Source line (below chart)** | Source: Guttmacher Institute, National and State Pregnancy Data (public use). |
 
 ### Optional callout / sidebar (if space)
@@ -61,6 +61,4 @@ Then paste your scored bullets (decision → score -2 to +2 → rationale) under
 ## One-line captions for the zine index / contents (if needed)
 
 - **Spread A:** “U.S. abortion rate, 1973–2020 (smoothed). A long-term decline supports the view that abortion has become much less common.”
-- **Spread B:** “Provider density and out-of-state travel, 2010–2020. Shrinking access in restrictive states tells a different story than rate alone.
-
-**Tableau / Excel steps** for building the FOR chart (series + rolling average) are in **TABLEAU_EXCEL_STEPS.md**. Run `python build_abortion_series.py` to generate `us_abortion_rate_for_chart.csv`.”
+- **Spread B:** “Provider density and out-of-state travel, 2010–2020. Shrinking access in restrictive states tells a different story than rate alone."

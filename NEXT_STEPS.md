@@ -8,8 +8,7 @@
 | **Viz B (AGAINST)** | `viz_b_against.html` — open in a browser to view |
 | **Proposition** | Implicit: *“America’s abortion rate has fallen by more than half since its peak”* (Viz A argues yes; Viz B argues the decline reversed and restrictions explain it) |
 | **Copy / axis text** | `zine_copy_axis_captions_annotations.md` |
-| **Data / charts** | `build_abortion_series.py`, `us_abortion_rate_for_chart.csv`, `us_abortion_rate_series.csv` |
-| **Tableau/Excel** | `TABLEAU_EXCEL_STEPS.md` |
+| **Data** | `NationalAndStatePregnancy_PublicUse.csv` |
 
 ---
 
@@ -62,18 +61,8 @@ You can adapt the reflection draft in the first conversation or in `zine_copy_ax
 
 ---
 
-## Optional: Align Viz A with your CSV
-
-- The HTML uses **1973–2017** and hardcoded numbers. Your `NationalAndStatePregnancy_PublicUse.csv` has **US** through **2020**.
-- If you want Viz A to match the CSV exactly:
-  - Run `python build_abortion_series.py` and use `us_abortion_rate_for_chart.csv` for the line (or extend the `raw` array in `viz_a_for.html` to 2020 and change the x-domain to `[1973, 2020]`).
-  - Updating to 2020 would show the small post-2017 rise; keeping 2017 is a **design choice** (stops at “historic low”) that you should mention in your rationale (e.g. “We ended the series at 2017 to emphasize the long-term decline; including 2018–2020 would show a slight national rise.”).
-
----
-
 ## Quick reference
 
 - **View Viz A:** open `viz_a_for.html` in Chrome/Firefox/Safari.
 - **View Viz B:** open `viz_b_against.html` in the same way.
-- **Regenerate data:** `python build_abortion_series.py`
 - **Copy for zine:** `zine_copy_axis_captions_annotations.md` + this file for next steps.
